@@ -1,0 +1,67 @@
+OOP Library Management System (Python)
+
+This is an **Object-Oriented Programming (OOP)** project in Python that simulates library management system.  
+It demonstrates **encapsulation, inheritance, class methods, and properties** with practical examples like borrowing and returning books.
+
+---
+
+ Features
+- Create and manage **Books** with available stock.
+- Create **Users** with borrowing limits.
+- Create **Members** (users with additional info: state, city, join date).
+- **Borrow / Return books** with stock tracking.
+- **Membership duration** calculation from join date.
+- Auto-incrementing **User IDs** using `@classmethod`.
+
+---
+
+Code Structure
+
+### `book` class
+- Attributes: `bookid`, `title`, `author`, `_stock`, `_totalstock`  
+- Methods:
+  - `borrow()` → Decrease stock if available.
+  - `returnbooks()` → Increase stock if not full.
+  - `available` property → Shows available copies.
+  - `__str__` → Nicely prints book details.
+
+### `user` class
+- Attributes: `id`, `name`, `_borrowlimit`, `_borrowedbooks`  
+- Methods:
+  - `borrowbooks(book)` → Borrow a book with limit checks.
+  - `returnbo(book)` → Return a borrowed book.
+  - `borrowedlist` property → Safe access to borrowed books.
+  - `__repr__` → For debugging/printing user details.
+
+### `memberinfo` class (inherits from `user`)
+- Additional attributes: `state`, `city`, `joineddate`  
+- Methods:
+  - `register(...)` → Class method to auto-assign user IDs.
+  - `duration()` → Calculate membership duration in years, months, days.
+
+---
+
+## Example Usage
+
+```python
+# creating 5 books
+b1 = book(101, 'Harry Potter', 'J. K. Rowling', 5, 5)
+b2 = book(102, 'Clean Code', 'Robert C. Martin', 3, 3)
+
+# creating members
+u1 = memberinfo(11, 'Ratnajit', 'West Bengal', 'Kolkata', '2023-12-1')
+print(u1)   # 11:Ratnajit
+
+u2 = memberinfo.register('Raj', 'West Bengal', 'Kolkata', '2025-02-02')
+print(u2)   # 15:Raj
+
+# borrowing a book
+print(u2.borrowbooks(b1))   # "Harry Potter borrowed."
+print(u2.borrowedlist)      # [101]
+
+# returning a book
+print(u2.returnbo(b1))      # "Raj returned Harry Potter"
+print(b1)                   # Harry Potter:5
+
+# checking membership duration
+print(u1.duration())        # "1 years, 9 months and 17 days."
